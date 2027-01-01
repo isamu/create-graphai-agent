@@ -9,6 +9,7 @@
   "scripts": {
     "build": "tsc",
     "eslint": "eslint src --fix",
+    "lint": "eslint src",
     "format": "prettier --write '{src,tests}/**/*.ts'",
     "doc": "npx agentdoc",
     "test_run": "tsx --test ./tests/run_*.ts",

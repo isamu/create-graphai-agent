@@ -59,5 +59,5 @@ jobs:
     - run: yarn install --frozen-lockfile
     - run: yarn run build
     - run: node lib/index.js --noninteractive --outdir "$RUNNER_TEMP"
-    - run: yarn install && yarn run eslint && yarn run build && yarn run test
+    - run: yarn install && yarn run lint && yarn run build && yarn run test
       working-directory: ${{ runner.temp }}/graphai-agent
