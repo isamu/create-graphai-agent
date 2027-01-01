@@ -44,3 +44,20 @@ jobs:
     - run: yarn run typecheck
     - run: yarn run build
     - run: yarn run test
+
+  generated_project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v6
+      with:
+        persist-credentials: false
+    - uses: actions/setup-node@v6
+      with:
+        node-version: 24.x
+        cache: 'yarn'
+    - run: yarn install --frozen-lockfile
+    - run: yarn run build
+    - run: node lib/index.js --noninteractive --outdir "$RUNNER_TEMP"
+    - run: yarn install && yarn run eslint && yarn run build && yarn run test
+      working-directory: ${{ runner.temp }}/graphai-agent

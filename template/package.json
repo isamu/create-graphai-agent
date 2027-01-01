@@ -11,24 +11,25 @@
     "eslint": "eslint src --fix",
     "format": "prettier --write '{src,tests}/**/*.ts'",
     "doc": "npx agentdoc",
-    "test_run": "node --test --require ts-node/register ./tests/run_*.ts",
-    "test": "node --test --require ts-node/register ./tests/test_*.ts",
+    "test_run": "tsx --test ./tests/run_*.ts",
+    "test": "tsx --test ./tests/test_*.ts",
     "ci": "yarn run format && yarn run eslint && yarn run test && yarn run build"
   },
   "author": "",
   "license": "MIT",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@graphai/vanilla": "0.2.2",
     "@receptron/agentdoc": "^0.0.6",
     "@receptron/test_utils": "^0.2.2",
-    "@types/node": "^22.10.1",
-    "eslint": "^9.16.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "graphai": "0.6.2",
-    "prettier": "^3.4.2",
-    "ts-node": "^10.9.2",
-    "tsconfig-paths": "^4.2.0",
-    "typescript": "^5.7.2",
-    "typescript-eslint": "^8.17.0"
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   },
   "dependencies": {}
 }
